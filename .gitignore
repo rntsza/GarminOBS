@@ -1,0 +1,5 @@
+.vs/
+historico.sqlite3
+historico.sqlite3-*
+historico.sqlite3.migracao-*
+garmin-*.csv
