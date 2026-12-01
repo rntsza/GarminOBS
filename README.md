@@ -4,6 +4,23 @@ English | [Português](LEIA-ME.md)
 
 Windows x64 app that reads heart rate from a Garmin over Bluetooth LE and publishes a local overlay for OBS. The main window controls capture. OBS consumes the page served on loopback. Real sessions go to a SQLite file next to the executable.
 
+## Screenshots
+
+![Garmin OBS main window with capture controls and the OBS Browser source URL](doc/screenshots/main-window.png)
+
+![Heart-rate overlay in demo mode](doc/screenshots/overlay-demo.png)
+
+![Session history with summary statistics and individual readings](doc/screenshots/session-history.png)
+
+## Watch compatibility
+
+Garmin OBS requires a Windows PC with Bluetooth Low Energy (BLE) and a Garmin watch that broadcasts heart rate over BLE using the standard Heart Rate service. Watches that broadcast heart rate only over ANT+ are unsupported.
+
+- **Verified with Garmin OBS:** Garmin Forerunner 165.
+- **Examples with BLE heart-rate broadcast according to Garmin:** Forerunner 55, 255, 265 and 965, fēnix 7 and 8, Venu 2 and 3, and Instinct 2 and 3. Compatibility with Garmin OBS still needs to be verified for these models.
+
+Enable **Broadcast Heart Rate** on your watch before connecting. See [Garmin's official list of watches that broadcast heart rate over Bluetooth](https://support.garmin.com/en-GB/?faq=Zj1947s6pqAHzBCAhLhrC9).
+
 ## Technologies
 
 There is no `.csproj` and no NuGet. `Compilar.ps1` calls the .NET Framework 4 `csc.exe` at `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319`, with `/target:winexe /optimize+ /platform:x64`.

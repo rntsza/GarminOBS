@@ -4,6 +4,23 @@
 
 App Windows x64 que lê a frequência cardíaca de um Garmin por Bluetooth LE e publica um overlay local para o OBS. A janela principal controla a captura. O OBS consome a página servida em loopback. Sessões reais vão para um SQLite ao lado do executável.
 
+## Capturas de tela
+
+![Janela principal do Garmin OBS com os controles de captura e a URL da fonte do OBS](doc/screenshots/main-window.png)
+
+![Overlay de frequência cardíaca em modo demonstração](doc/screenshots/overlay-demo.png)
+
+![Histórico de sessões com estatísticas e leituras individuais](doc/screenshots/session-history.png)
+
+## Compatibilidade de relógios
+
+O Garmin OBS requer um PC com Windows e Bluetooth Low Energy (BLE) e um relógio Garmin que transmita a frequência cardíaca por BLE usando o serviço padrão de frequência cardíaca. Relógios que transmitem apenas por ANT+ são incompatíveis.
+
+- **Verificado com o Garmin OBS:** Garmin Forerunner 165.
+- **Exemplos com transmissão de frequência cardíaca por BLE segundo a Garmin:** Forerunner 55, 255, 265 e 965, fēnix 7 e 8, Venu 2 e 3 e Instinct 2 e 3. A compatibilidade com o Garmin OBS ainda precisa ser verificada nesses modelos.
+
+Ative **Transmitir frequência cardíaca** no relógio antes de conectar. Consulte a [lista oficial de relógios que transmitem frequência cardíaca por Bluetooth](https://support.garmin.com/pt-BR/?faq=Zj1947s6pqAHzBCAhLhrC9).
+
 ## Tecnologias
 
 Não há `.csproj` nem NuGet. `Compilar.ps1` chama o `csc.exe` do .NET Framework 4 em `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319`, com `/target:winexe /optimize+ /platform:x64`.
